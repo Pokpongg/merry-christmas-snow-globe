@@ -41,7 +41,7 @@
 
 ### ผู้สร้าง
 
-สร้างสรรค์โดย Pokpongg ร่วมกับ ChatGPT
+สร้างสรรค์โดย Pp ร่วมกับ ChatGPT
 
 *สร้างจากหิมะ แสงดาว และความรักเล็ก ๆ*
 
@@ -81,6 +81,6 @@ Once enabled, the site will be available at https://pokpongg.github.io/merry-chr
 
 ### Credits
 
-Created by Pokpongg with ChatGPT.
+Created by Pp with ChatGPT.
 
 Made of snow, starlight & a little love.
