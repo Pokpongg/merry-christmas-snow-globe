@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#071c26">
+<meta name="christmas-build" content="V21.1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071c26'/%3E%3Cpath d='M11 27h42v30H11z' fill='%23a9445d'/%3E%3Cpath d='M7 21h50v11H7z' fill='%23ce6c83'/%3E%3Cpath d='M28 21h8v36h-8zM11 40h42v6H11z' fill='%23efd395'/%3E%3Cpath d='M32 22C4 18 23 0 32 22c9-22 28-4 0 0' fill='none' stroke='%23efd395' stroke-width='4'/%3E%3C/svg%3E">
 <meta name="description" content="โลกคริสต์มาสใบเล็ก พร้อมคำอวยพรและของขวัญที่สร้างไว้ให้คนพิเศษ">
 <title>Merry Christmas · The World Is Better With You In It</title>
@@ -200,7 +201,7 @@ body.reduce-motion .letter-card.is-final .wish-return:not([hidden]){animation:no
   <button class="primary" id="unwrap">เปิดของขวัญของคุณ</button>
   <p class="cover-hint">คืนนี้ไม่ต้องรีบไปไหน · ค่อย ๆ เปิดโลกใบนี้ในจังหวะของคุณ</p>
   <div class="cover-actions"><button type="button" class="quiet language-switch" data-language-switch aria-label="Switch to English" title="Switch to English">EN</button><button class="quiet" data-action="personal"><svg class="icon"><use href="#i-person"/></svg>เขียนชื่อผู้รับ</button><button class="quiet" data-action="music" aria-pressed="true"><svg class="icon"><use href="#i-music"/></svg><span data-music-label>ดนตรีเปิด</span></button></div>
-  <p class="cover-footer">MADE OF SNOW, STARLIGHT & A LITTLE LOVE</p>
+  <p class="cover-footer">MADE OF SNOW, STARLIGHT & A LITTLE LOVE <span style="opacity:.8;white-space:nowrap">· V21.1</span></p>
  </div>
 </section>
 <header class="hud" id="hud" hidden>
@@ -1361,7 +1362,7 @@ function syncStarPrompt(){
 function openSecretStar(){$('starWish').value=state.personalWish;syncStarPrompt();$('starDialog').showModal()}
 function finishGifts(){state.pendingFinale=false;if(state.personalWish.trim()){beginFinale();return;}state.finalWishOpen=true;openSecretStar();syncUI(true)}
 $('starCancel').onclick=()=>{$('starWish').value='';$('starDialog').close()};$('starDialog').addEventListener('close',()=>{$('starWish').value='';if(state.finalWishOpen){state.finalWishOpen=false;beginFinale();syncUI(true)}else if(state.midWishOpen){state.midWishOpen=false;syncUI(true);if(!state.personalWish)toast(tr('ไม่ต้องรีบนะ เปิดของขวัญที่เหลือก่อน ดาวดวงนี้จะรอคุณ ✦','No rush. Open the remaining gifts first. This little star will wait for you. ✦'))}});
-$('starForm').addEventListener('submit',e=>{e.preventDefault();state.personalWish=$('starWish').value.trim().slice(0,280);$('starWish').value='';state.personalStarAt=state.t;$('starDialog').close();if(state.paused){state.paused=false;$('pauseLabel').textContent=tr('หยุดพัก',"Pause");$('pause').setAttribute('aria-label',tr('หยุดภาพพัก',"Pause animation"))}$('secretStar').setAttribute('aria-pressed','true');if(state.personalWish||!state.midWishOpen)toast(tr('ดาวดวงนี้เป็นของคุณ ขอให้ความหวังค่อย ๆ เป็นจริง ✦',"This star is yours. May your hope slowly come true. ✦"))});
+$('starForm').addEventListener('submit',e=>{e.preventDefault();const wish=$('starWish').value.trim().slice(0,280);if(state.midWishOpen&&!wish){$('starDialog').close();return;}state.personalWish=wish;$('starWish').value='';state.personalStarAt=state.t;$('starDialog').close();if(state.paused){state.paused=false;$('pauseLabel').textContent=tr('หยุดพัก',"Pause");$('pause').setAttribute('aria-label',tr('หยุดภาพพัก',"Pause animation"))}$('secretStar').setAttribute('aria-pressed','true');if(state.personalWish||!state.midWishOpen)toast(tr('ดาวดวงนี้เป็นของคุณ ขอให้ความหวังค่อย ๆ เป็นจริง ✦',"This star is yours. May your hope slowly come true. ✦"))});
 let noteType=null;
 function showNote(index){noteType=index;const final=index==='finale';$('noteDialog').querySelector('.letter-card').classList.toggle('is-final',final);$('noteKicker').textContent=final?'THE BEST GIFT IS YOU':WISHES[index][1];$('noteTitle').textContent=final?tr('ถึง ',"To ")+(profile.to||tr('คุณ คนพิเศษ',"someone special")):WISHES[index][0];$('noteBody').textContent=final?profile.letter:WISHES[index][2];$('wishReturn').hidden=!(final&&state.personalWish);$('wishReturnText').textContent=final&&state.personalWish?'“'+state.personalWish+'”':'';$('noteSignature').hidden=!final;$('noteSignature').textContent=tr('ด้วยความรัก',"With love")+(profile.from?tr(' จาก '," from ")+profile.from:tr(' และความปรารถนาดี'," and warm wishes"));$('noteContinue').textContent=final?tr('เก็บความสุขนี้ไว้ในใจ ♡',"Keep this happiness in your heart ♡"):state.pendingFinale?tr('ยังมีของขวัญชิ้นสุดท้าย…',"There is one last gift…"):state.pendingMidWish?tr('ถึงเวลาขอพรให้ตัวเอง ✦',"Time to make a wish for yourself ✦"):tr('เก็บคำอวยพรนี้ไว้ในใจ',"Keep this wish close to your heart");const dialog=$('noteDialog'),title=$('noteTitle');if(!dialog.open)dialog.showModal();title.focus({preventScroll:true});dialog.scrollTop=0;requestAnimationFrame(()=>{if(dialog.open&&document.activeElement===title)dialog.scrollTop=0})}
 function closeNote(){
