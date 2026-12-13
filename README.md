@@ -22,11 +22,11 @@
 
 ### เวอร์ชันปัจจุบัน
 
-**V20 — A village that waves back**
+**V21 — A wish among the stars**
 
 - แตะที่ว่างในลูกแก้วสองครั้งติดกัน เด็ก ๆ และลูกหมาจะวิ่งมาทักทาย แตะค้างครึ่งวินาทีแล้วลากเพื่อวาดบนฝ้ากระจก
 - แตะบ้านหรือเลือก **เข้าบ้าน** เพื่อเยี่ยมชมทั้งหกหลังและเปิดปิดไฟ แวะทัก Echo กับมะฟิวที่ CHALET ซึ่งใช้ภาพกระท่อมจาก [เว็บของ Pp](https://pokpongg.github.io/)
-- คำอวยพรแต่ละกล่องเปลี่ยนหมู่บ้านไปจนเริ่มใหม่ คำอธิษฐานจะย้อนกลับมาในจดหมายสุดท้ายและอยู่เฉพาะในรอบนั้น
+- คำอวยพรแต่ละกล่องเปลี่ยนหมู่บ้านไปจนเริ่มใหม่ เมื่อเปิดครบสามกล่องใดก็ได้ ระบบจะเชิญให้ฝากคำอธิษฐานส่วนตัว เมื่อเปิดครบหกกล่อง จดหมายสุดท้ายจะเปิดเองหลังฉากเฉลิมฉลอง พร้อมคำอธิษฐานที่อยู่เฉพาะในรอบนั้น
 - เลือก **ถ่ายภาพ** แล้วลากเพื่อจัดมุม ปรับซูม ระยะโฟกัส โบเก้ และเวลาเปิดรับแสงจำลองเพื่อถ่ายเส้นแสงจากรถไฟและพลุ แตะภาพเพื่อซ่อนหรือแสดงเมนู
 - ส่งออกภาพ PNG หรือสร้างคลิปวนแนวตั้ง 9:16 ความละเอียด 720 × 1280 แบบไม่มีเสียง รอให้สร้างคลิปเสร็จแล้วกดดาวน์โหลด รูปแบบวิดีโอและความลื่นไหลขึ้นกับเบราว์เซอร์
 - การบันทึกภาพหมู่บ้านใช้ภาพวาดบนหน้าเว็บ กล้องหน้าจะทำงานเฉพาะเมื่อคุณเลือกเปิดในหน้ากระจกและอนุญาต ภาพสะท้อนจะไม่ถูกบันทึกหรือส่งไปกับไฟล์ใด ๆ
@@ -70,11 +70,11 @@ An interactive Christmas snow globe, made with snow, starlight and a little love
 
 ### Current version
 
-**V20 — A village that waves back**
+**V21 — A wish among the stars**
 
 - Double-tap a clear spot on the globe to greet the children and puppies. Hold for half a second and drag to write in the mist.
 - Tap a house or choose **Houses** to visit six interiors and switch their lights. Say hello to Echo and maFew in the chalet, illustrated with the cabin from [Pp’s portfolio](https://pokpongg.github.io/).
-- Each gift changes the village until you replay. A private wish returns in the final letter and stays in the current session.
+- Each gift changes the village until you replay. After opening any three distinct gifts, a private wish invitation appears. After all six, the finale automatically reveals the final letter, including the wish if provided. Wishes stay in the current session.
 - Open **Camera** to reframe the scene. Adjust zoom, focus, bokeh and simulated exposure for train and firework trails. Tap the preview to hide or restore the controls.
 - Save a PNG or render a silent 9:16 loop at 720 × 1280. Keep the page visible until the download link appears. Available formats and frame rates depend on browser support.
 - The photo studio captures only the illustrated scene. A front camera preview is available only by explicit request and permission in the mirror. It is never recorded, uploaded or included in exports.
