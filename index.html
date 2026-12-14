@@ -71,7 +71,30 @@ body.reduce-motion .letter-card.is-final .wish-return:not([hidden]){animation:no
 #rooms{width:min(785px,95vw);padding:16px}
 #roomArt{position:relative;margin:14px auto 0;overflow:hidden;border-radius:7px;background:#061921;box-shadow:0 0 0 1px #c89f5c66}
 #roomArt>svg{display:block;width:100%;height:auto;max-height:56vh;max-height:56dvh;margin:auto}
-#roomArt.dim>svg{filter:brightness(.56) saturate(.76)}
+
+/* The indoor sky is independent from the gift and village clocks. */
+#roomArt>svg{transition:filter 1.1s ease}
+#roomArt.dim>svg{filter:brightness(.60) saturate(.83)}
+.room-night-sky{opacity:0;transition:opacity 1.65s ease;pointer-events:none;overflow:hidden}
+#roomArt.dim .room-night-sky{opacity:1}
+.room-night-aurora{opacity:0;transition:opacity 2.4s ease}
+.room-night-aurora.visible{opacity:.7}
+.room-meteor{opacity:0;visibility:hidden;pointer-events:none}
+.room-meteor.active{visibility:visible;opacity:1;pointer-events:auto;cursor:pointer}
+.room-meteor.active .meteor-trail{animation:roomMeteor 3.6s ease-in-out both}
+@keyframes roomMeteor{0%{opacity:0;transform:translate(-18px,-7px)}22%{opacity:1}78%{opacity:1}100%{opacity:0;transform:translate(20px,7px)}}
+.room-meteor:focus-visible,.room-hot:focus-visible{outline:2px solid #ffe1a0;outline-offset:2px}
+.room-hot{cursor:pointer}
+.room-hot:hover,.room-hot:focus-visible,.room-hot.lit{filter:drop-shadow(0 0 5px #ffe3a3)}
+.room-hot.lit{animation:roomTouch .7s ease-out}
+@keyframes roomTouch{0%{filter:drop-shadow(0 0 10px #fff3bd) brightness(1.5)}100%{filter:drop-shadow(0 0 2px #ffe3a3)}}
+#muffin-cat.awake #cat-pose{animation:none}
+#muffin-cat.awake #cat-head{transform:translate(-27px,-8px);transition:transform .35s ease}
+#muffin-cat.awake #cat-eyes{opacity:0}
+#muffin-cat.awake #cat-awake-eyes{opacity:1}
+#muffin-cat.stir #cat-ear-left,#muffin-cat.stir #cat-ear-right{transform-box:fill-box;transform-origin:bottom;animation:catEar .35s ease-in-out 2 alternate}
+@keyframes catEar{to{transform:rotate(10deg)}}
+
 #roomStory{margin:13px 0;color:#d0ded1;font-size:.96rem;line-height:1.65}
 #streets{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;border-top:1px solid #c9af793b;padding-top:12px}
 #streets button{padding:7px;font:600 .76rem Georgia,serif;letter-spacing:.065em}
@@ -371,7 +394,7 @@ body.reduce-motion .letter-card.is-final .wish-return:not([hidden]){animation:no
 <path d="M-3 -29Q22 -33 47 -31M-2 -14Q23 -18 46 -16" fill="none" stroke="#c79c6c" stroke-width=".8" stroke-linecap="round"/>
 <path d="M-2 -25Q22 -29 46 -27" fill="none" stroke="#765036" stroke-width=".55"/>
 </g>
-<g transform="translate(16 307)"><path d="M30 1L1 44H16L-8 70H12L-16 99H76L49 70H67L43 44H57Z" fill="#314a38"></path><path d="M30 1L1 44H16L-8 70H12L-16 99" fill="none" stroke="#66794d" stroke-width="2"></path><g fill="#edc178"><circle cx="30" cy="24" r="3"></circle><circle cx="16" cy="48" r="3"></circle><circle cx="45" cy="55" r="3"></circle><circle cx="3" cy="84" r="3"></circle><circle cx="54" cy="83" r="3"></circle></g><path d="M30 -10l3 8 9 1-7 6 2 9-7-5-8 5 3-9-7-6 9-1Z" fill="#efc773"></path></g><g id="muffin-cat" transform="translate(527 443)" role="button" tabindex="0" focusable="true" aria-label="Pet maFew"><ellipse cx="0" cy="14" rx="59" ry="13" fill="#241b18" opacity=".47"/><ellipse cx="0" cy="11" rx="57" ry="12" fill="#8e6550"/><path d="M-54 11Q0 26 54 11" fill="none" stroke="#c19a6f" stroke-width="1.3" stroke-dasharray="3 4"/><rect x="-62" y="-39" width="124" height="69" fill="transparent"/><g id="cat-pose"><g id="cat-legs" stroke-linecap="round" stroke-linejoin="round"><path id="cat-hind-far-leg" d="M23 -4Q26 0 25 4L28 5" fill="none" stroke="#a86130" stroke-width="8"/><ellipse id="cat-hind-far-paw" cx="28" cy="5" rx="5.5" ry="3.4" fill="#cf9050" stroke="#a86130" stroke-width=".6"/><path id="cat-far-leg" d="M-7 2Q-11 4 -12 7L-13 7" fill="none" stroke="#b9753d" stroke-width="7"/><ellipse id="cat-far-paw" cx="-13" cy="7" rx="5.8" ry="3.5" fill="#dba05c" stroke="#a86130" stroke-width=".6"/></g><g id="cat-torso"><ellipse cx="8" cy="-7" rx="39" ry="22" fill="#c78342" stroke="#71462f" stroke-width="1.5"/><ellipse cx="14" cy="-9" rx="31" ry="17" fill="#dfa25c"/><g fill="none" stroke="#995729" stroke-width="3.2" stroke-linecap="round"><path d="M-3 -25q-3 8 2 12M8 -28q-4 7 2 13M21 -25q-3 7 3 13M32 -19q-2 5 2 9"/></g></g><path id="cat-tail-outline" d="M30 3Q53 -4 43 10Q34 24 -8 13" fill="none" stroke="#a86130" stroke-width="12" stroke-linecap="round"/><path id="cat-tail" d="M30 3Q53 -4 43 10Q34 24 -8 13" fill="none" stroke="#d68f4a" stroke-width="8" stroke-linecap="round"/><path id="cat-tail-stripes" d="M33 2l5 7M39 10l-2 7M25 15l-1 4" stroke="#9f5b31" stroke-width="2" stroke-linecap="round"/><g id="cat-head" transform="translate(-27 0)"><g id="cat-ear-left"><path d="M-17 -7L-16 -26 -4 -16 -5 -7Z" fill="#cc8949" stroke="#71462f" stroke-width="1.3"/><path d="M-13 -20l1 10 6 -5" fill="#c47d6b"/></g><g id="cat-ear-right"><path d="M7 -7L7 -17 19 -24 17 -6Z" fill="#cc8949" stroke="#71462f" stroke-width="1.3"/><path d="M14 -19l-2 9-5 -5" fill="#c47d6b"/></g><ellipse cy="-4" rx="20" ry="16" fill="#e0a15e"/><path d="M-6 -18l2 6M0 -19v7M6 -17l-2 6" stroke="#9f5b31" stroke-width="2" stroke-linecap="round"/><ellipse cy="3" rx="10" ry="7" fill="#f2d4a3"/><path id="cat-eyes" d="M-13 -3Q-9 1 -5 -3M5 -3Q9 1 13 -3" fill="none" stroke="#593629" stroke-width="1.5" stroke-linecap="round"/><path id="cat-eye-lids" d="M-13 -3Q-9 1 -5 -3Q-9 1 -13 -3ZM5 -3Q9 1 13 -3Q9 1 5 -3Z" fill="#593629" opacity="0"/><path d="M-3 1L3 1 0 4Z" fill="#a15a50"/><path id="cat-mouth" d="M-5 6C-3 7 3 7 5 6C3 7 -3 7 -5 6Z" fill="#593629" stroke="#71462f" stroke-width=".65" stroke-linejoin="round"/><path id="cat-mouth-tongue" d="M0 7Q0 7 0 7Q0 7 0 7Z" fill="#d88d84"/><path id="cat-whiskers" d="M-10 4l-13 -2M-10 7l-12 2M10 4l13 -2M10 7l12 2" stroke="#694b37" stroke-width=".65"/><path id="cat-lick-tongue" d="M0 6Q0 6 0 6L0 6Q0 6 0 6Z" fill="#d88d84"/></g><g id="cat-hind-near" stroke-linecap="round" stroke-linejoin="round"><path id="cat-hind-leg" d="M25 -3Q30 1 24 7L21 9" fill="none" stroke="#c78342" stroke-width="10"/><ellipse id="cat-hind-near-paw" cx="21" cy="9" rx="6.8" ry="4" fill="#e3ad6b" stroke="#b87e45" stroke-width=".65"/><path id="cat-hind-toes" d="M-2 1v-2M2 1v-2" transform="translate(21 9)" stroke="#b37945" stroke-width=".7"/></g><g id="cat-front-leg"><path id="cat-near-leg" d="M-2 2Q-4 5 -5 9L-7 11" fill="none" stroke="#c78342" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><ellipse id="cat-near-paw" cx="-7" cy="11" rx="7.2" ry="4.5" fill="#e9b977" stroke="#b87e45" stroke-width=".6"/><path id="cat-paw-lines" d="M-2 1v-2M2 1v-2" transform="translate(-7 11)" stroke="#b37945" stroke-width=".8" stroke-linecap="round"/></g></g></g><g id="echo-bubble" class="echo-bubble" data-visible="false" aria-hidden="true" pointer-events="none">
+<g transform="translate(16 307)"><path d="M30 1L1 44H16L-8 70H12L-16 99H76L49 70H67L43 44H57Z" fill="#314a38"></path><path d="M30 1L1 44H16L-8 70H12L-16 99" fill="none" stroke="#66794d" stroke-width="2"></path><g fill="#edc178"><circle cx="30" cy="24" r="3"></circle><circle cx="16" cy="48" r="3"></circle><circle cx="45" cy="55" r="3"></circle><circle cx="3" cy="84" r="3"></circle><circle cx="54" cy="83" r="3"></circle></g><path d="M30 -10l3 8 9 1-7 6 2 9-7-5-8 5 3-9-7-6 9-1Z" fill="#efc773"></path></g><g id="muffin-cat" transform="translate(527 443)" role="button" tabindex="0" focusable="true" aria-label="Pet maFew"><ellipse cx="0" cy="14" rx="59" ry="13" fill="#241b18" opacity=".47"/><ellipse cx="0" cy="11" rx="57" ry="12" fill="#8e6550"/><path d="M-54 11Q0 26 54 11" fill="none" stroke="#c19a6f" stroke-width="1.3" stroke-dasharray="3 4"/><rect x="-62" y="-39" width="124" height="69" fill="transparent"/><g id="cat-pose"><g id="cat-legs" stroke-linecap="round" stroke-linejoin="round"><path id="cat-hind-far-leg" d="M23 -4Q26 0 25 4L28 5" fill="none" stroke="#a86130" stroke-width="8"/><ellipse id="cat-hind-far-paw" cx="28" cy="5" rx="5.5" ry="3.4" fill="#cf9050" stroke="#a86130" stroke-width=".6"/><path id="cat-far-leg" d="M-7 2Q-11 4 -12 7L-13 7" fill="none" stroke="#b9753d" stroke-width="7"/><ellipse id="cat-far-paw" cx="-13" cy="7" rx="5.8" ry="3.5" fill="#dba05c" stroke="#a86130" stroke-width=".6"/></g><g id="cat-torso"><ellipse cx="8" cy="-7" rx="39" ry="22" fill="#c78342" stroke="#71462f" stroke-width="1.5"/><ellipse cx="14" cy="-9" rx="31" ry="17" fill="#dfa25c"/><g fill="none" stroke="#995729" stroke-width="3.2" stroke-linecap="round"><path d="M-3 -25q-3 8 2 12M8 -28q-4 7 2 13M21 -25q-3 7 3 13M32 -19q-2 5 2 9"/></g></g><path id="cat-tail-outline" d="M30 3Q53 -4 43 10Q34 24 -8 13" fill="none" stroke="#a86130" stroke-width="12" stroke-linecap="round"/><path id="cat-tail" d="M30 3Q53 -4 43 10Q34 24 -8 13" fill="none" stroke="#d68f4a" stroke-width="8" stroke-linecap="round"/><path id="cat-tail-stripes" d="M33 2l5 7M39 10l-2 7M25 15l-1 4" stroke="#9f5b31" stroke-width="2" stroke-linecap="round"/><g id="cat-head" transform="translate(-27 0)"><g id="cat-ear-left"><path d="M-17 -7L-16 -26 -4 -16 -5 -7Z" fill="#cc8949" stroke="#71462f" stroke-width="1.3"/><path d="M-13 -20l1 10 6 -5" fill="#c47d6b"/></g><g id="cat-ear-right"><path d="M7 -7L7 -17 19 -24 17 -6Z" fill="#cc8949" stroke="#71462f" stroke-width="1.3"/><path d="M14 -19l-2 9-5 -5" fill="#c47d6b"/></g><ellipse cy="-4" rx="20" ry="16" fill="#e0a15e"/><path d="M-6 -18l2 6M0 -19v7M6 -17l-2 6" stroke="#9f5b31" stroke-width="2" stroke-linecap="round"/><ellipse cy="3" rx="10" ry="7" fill="#f2d4a3"/><g id="cat-awake-eyes" opacity="0"><ellipse cx="-9" cy="-3" rx="3.8" ry="4.2" fill="#bba95c"/><ellipse cx="9" cy="-3" rx="3.8" ry="4.2" fill="#bba95c"/><ellipse cx="-9" cy="-3" rx="1.55" ry="3.4" fill="#33271e"/><ellipse cx="9" cy="-3" rx="1.55" ry="3.4" fill="#33271e"/><circle cx="-10" cy="-4.5" r=".8" fill="#fff6d6"/><circle cx="8" cy="-4.5" r=".8" fill="#fff6d6"/></g><path id="cat-eyes" d="M-13 -3Q-9 1 -5 -3M5 -3Q9 1 13 -3" fill="none" stroke="#593629" stroke-width="1.5" stroke-linecap="round"/><path id="cat-eye-lids" d="M-13 -3Q-9 1 -5 -3Q-9 1 -13 -3ZM5 -3Q9 1 13 -3Q9 1 5 -3Z" fill="#593629" opacity="0"/><path d="M-3 1L3 1 0 4Z" fill="#a15a50"/><path id="cat-mouth" d="M-5 6C-3 7 3 7 5 6C3 7 -3 7 -5 6Z" fill="#593629" stroke="#71462f" stroke-width=".65" stroke-linejoin="round"/><path id="cat-mouth-tongue" d="M0 7Q0 7 0 7Q0 7 0 7Z" fill="#d88d84"/><path id="cat-whiskers" d="M-10 4l-13 -2M-10 7l-12 2M10 4l13 -2M10 7l12 2" stroke="#694b37" stroke-width=".65"/><path id="cat-lick-tongue" d="M0 6Q0 6 0 6L0 6Q0 6 0 6Z" fill="#d88d84"/></g><g id="cat-hind-near" stroke-linecap="round" stroke-linejoin="round"><path id="cat-hind-leg" d="M25 -3Q30 1 24 7L21 9" fill="none" stroke="#c78342" stroke-width="10"/><ellipse id="cat-hind-near-paw" cx="21" cy="9" rx="6.8" ry="4" fill="#e3ad6b" stroke="#b87e45" stroke-width=".65"/><path id="cat-hind-toes" d="M-2 1v-2M2 1v-2" transform="translate(21 9)" stroke="#b37945" stroke-width=".7"/></g><g id="cat-front-leg"><path id="cat-near-leg" d="M-2 2Q-4 5 -5 9L-7 11" fill="none" stroke="#c78342" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><ellipse id="cat-near-paw" cx="-7" cy="11" rx="7.2" ry="4.5" fill="#e9b977" stroke="#b87e45" stroke-width=".6"/><path id="cat-paw-lines" d="M-2 1v-2M2 1v-2" transform="translate(-7 11)" stroke="#b37945" stroke-width=".8" stroke-linecap="round"/></g></g></g><g id="echo-bubble" class="echo-bubble" data-visible="false" aria-hidden="true" pointer-events="none">
 <path d="M151 248H385Q392 248 392 255V296Q392 303 385 303H171L125 312L149 302Q144 301 144 296V255Q144 248 151 248Z" fill="#1d1715" opacity=".32" transform="translate(2 3)"/>
 <path d="M151 248H385Q392 248 392 255V296Q392 303 385 303H171L125 312L149 302Q144 301 144 296V255Q144 248 151 248Z" fill="#f0dfbf" stroke="#a68e65" stroke-width="1" stroke-linejoin="round"/>
 <text x="155" y="261" font-family="monospace" font-size="8" letter-spacing="1.8" fill="#416d62" font-weight="bold">ECHO</text>
@@ -1403,6 +1426,51 @@ const street=[
  ['POST','ไปรษณีย์ซานต้า','Santa’s post office','ซองจดหมายประทับตราดาว พร้อมเดินทางไปกับซานต้า','Sealed with a star and ready for Santa’s sleigh.'],
  ['INN','ห้องพักบนเขา','The mountain inn','คืนนี้พักที่นี่ได้เลย หิมะยังตกอยู่ข้างนอก','Make yourself at home. It’s still snowing outside.']
 ];
+function indoorSky(x,y,w,h,seed){
+ const randAt=n=>{const a=Math.sin((n+1)*127.1+(seed+1)*311.7)*43758.5453;return a-Math.floor(a)};
+ let stars='';
+ for(let n=0;n<64;n++){
+   const sx=(2+96*randAt(n*4)).toFixed(2),sy=(2+43*randAt(n*4+1)).toFixed(2);
+   const r=(.12+.25*randAt(n*4+2)).toFixed(2),o=(.42+.58*randAt(n*4+3)).toFixed(2);
+   stars+='<circle cx="'+sx+'" cy="'+sy+'" r="'+r+'" fill="#fff5d5" opacity="'+o+'"/>';
+ }
+ let milky='';
+ for(let n=0;n<52;n++){const sx=100*randAt(n+270),sy=8+sx*.19+(randAt(n+350)-.5)*8;
+   milky+='<circle cx="'+sx.toFixed(2)+'" cy="'+sy.toFixed(2)+'" r=".18" fill="#c3e4ff" opacity=".45"/>';
+ }
+ return '<svg class="room-night-sky" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+
+ '<rect width="100" height="100" fill="#06152f" opacity=".7"/>'+
+ '<g class="room-night-aurora" fill="none" stroke-linecap="round"><path d="M-5 18Q18 3 39 18T79 12T106 16" stroke="#5ae9bc" stroke-width="4" opacity=".27"/><path d="M-5 15Q18 0 39 15T79 9T106 13" stroke="#8b9dff" stroke-width="2" opacity=".42"/></g>'+
+ '<g>'+milky+stars+'</g>'+
+ '<g class="room-meteor" role="button" tabindex="-1" focusable="true" aria-label="Shooting star" aria-hidden="true"><path d="M17 4L84 31" fill="none" stroke="transparent" stroke-width="12" pointer-events="stroke"/><g class="meteor-trail" pointer-events="none"><path d="M24 6L55 17" stroke="#9cccf2" stroke-width=".8" stroke-linecap="round" opacity=".48"/><path d="M35 10L55 17" stroke="#fff4c9" stroke-width=".56" stroke-linecap="round"/><circle cx="55" cy="17" r=".85" fill="#fff9de"/><circle cx="55" cy="17" r="1.8" fill="#fff5c1" opacity=".24"/></g></g></svg>';
+}
+const indoorWishes=[
+ ['ขอให้มีเช้าที่ตื่นมาแล้วยิ้มได้โดยไม่ต้องมีเหตุผล','May you wake up smiling for no particular reason.'],
+ ['ขอให้พบความรักที่ให้คุณเป็นตัวเองได้','May you find a love that lets you be yourself.'],
+ ['ขอให้สุขภาพแข็งแรง และมีเวลาพักอย่างแท้จริง','May you be healthy and have time to truly rest.'],
+ ['ขอให้ความฝันเติบโตในจังหวะของตัวเอง','May your dreams grow at their own pace.'],
+ ['ขอให้กล้าเริ่มต้นใหม่ แม้ยังไม่เห็นปลายทาง','May you find courage to begin again.'],
+ ['ขอให้เจอเพื่อนที่อยู่ข้างกันในวันที่ยากลำบาก','May you find friends who stay on difficult days.'],
+ ['ขอให้เรื่องเล็ก ๆ ในทุกวันทำให้คุณยิ้ม','May little things make you smile each day.'],
+ ['ขอให้มีโอกาสใช้เวลากับคนที่คุณรัก','May you have more time with those you love.'],
+ ['ขอให้ให้อภัยตัวเองในสิ่งที่แก้ไขไม่ได้','May you forgive yourself for what cannot be changed.'],
+ ['ขอให้การเดินทางครั้งต่อไปนำความทรงจำดี ๆ มาให้','May your next journey bring beautiful memories.'],
+ ['ขอให้ทุกความพยายามมีความหมาย แม้ไม่มีใครเห็น','May every effort matter, even when no one sees it.'],
+ ['ขอให้มีที่พักใจในวันที่โลกเสียงดังเกินไป','May you have a quiet place when the world is too loud.'],
+ ['ขอให้ได้พบสิ่งใหม่ที่ทำให้หัวใจตื่นเต้น','May something new make your heart come alive.'],
+ ['ขอให้ได้หัวเราะจนลืมเรื่องที่เคยหนักใจ','May you laugh until your worries feel lighter.'],
+ ['ขอให้ยังมองเห็นแสง แม้ในคืนที่มืดที่สุด','May you still see a light on the darkest nights.'],
+ ['ขอให้ปีหน้าใจดีกับคุณ และคุณใจดีกับตัวเอง','May the coming year be kind to you, and you to yourself.']
+];
+function roomHot(id,body){return '<g class="room-hot" data-room-hot="'+id+'" role="button" tabindex="0" focusable="true">'+body+'</g>'}
+function bindIndoorWishes(view){
+ for(const el of view.querySelectorAll('[data-room-hot]')){
+  const n=Number(el.dataset.roomHot);const w=indoorWishes[n];if(!w)continue;
+  el.setAttribute('aria-label',tr('เปิดขวดคำอธิษฐาน '+(n+1),'Open wishing jar '+(n+1)));
+  const activate=()=>{roomMessage(w[0]+' ✨',w[1]+' ✨');el.classList.remove('lit');void el.getBoundingClientRect();el.classList.add('lit');prepareChimes();chime(n%5)};
+  el.onclick=activate;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}};
+ }
+}
 function roomPicture(i){
  const repeat=(n,draw)=>Array.from({length:n},(_,k)=>draw(k)).join('');
  const box=(x,y,w,h,fill,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}"/>`;
@@ -1419,7 +1487,7 @@ function roomPicture(i){
  const windowScene=(x,y,w,h)=>group(x,y,
   box(-12,-12,w+24,h+24,ink,7)+box(-8,-8,w+16,h+16,'#a26342',5)+
   `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" overflow="hidden">`+
-  box(0,0,w,h,'url(#nightfall)')+dot(w*.72,h*.26,21,'#ffeac1')+dot(w*.72+8,h*.26-5,19,'#364d66')+
+  box(0,0,w,h,'url(#nightfall)')+indoorSky(0,0,w,h,i)+dot(w*.72,h*.26,21,'#ffeac1')+dot(w*.72+8,h*.26-5,19,'#364d66')+
   path(`M0 ${h*.69}L${w*.32} ${h*.24}l${w*.45} ${h*.43}L${w} ${h*.48}V${h}H0Z`,'#8dabb9')+
   path(`M0 ${h*.55}l${w*.49} ${h*.2} ${w*.36} ${-h*.28}L${w} ${h*.65}V${h}H0Z`,'#395d6b')+
   repeat(15,k=>group(w*k/14,h-8+13*Math.cos(k),path(`M-20 0L0 ${-32-40*(.5+.5*Math.sin(k*7))}L20 0Z`,'#193a45')))+
@@ -1453,9 +1521,9 @@ function roomPicture(i){
   art+=tree(554,297,1.33)+box(25,309,586,6,ink)+repeat(28,k=>box(32+k*21,313,8,7,walnut))+
    '<g class="tinyTrain">'+repeat(3,k=>group(88+k*85,295,box(-40,-32,80,36,[berry,pine,'#b67238'][k],6)+box(-44,-37,88,8,night,3)+repeat(3,j=>box(-30+j*21,-25,15,16,ivory,2))+repeat(2,j=>dot(-24+j*48,4,11,ink)+dot(-24+j*48,4,5,gold))))+box(223,211,47,50,pine,2)+box(217,207,59,8,night)+box(231,220,30,27,ivory)+box(280,234,12,26,ink)+box(276,230,20,9,ink)+dot(301,278,6,ivory)+'</g>';
  }else if(i===2){
-  for(let k=0;k<3;k++)art+=shelf(46,134+k*74,319)+repeat(5,j=>jar(81+j*61,134+k*74,['#299898','#835774','#b37d51','#465a91'][(k+j)%4]));
+  for(let k=0;k<3;k++)art+=shelf(46,134+k*74,319)+repeat(5,j=>roomHot(k*5+j,jar(81+j*61,134+k*74,['#299898','#835774','#b37d51','#465a91'][(k+j)%4])));
   art+=repeat(7,k=>group(389+k*34,0,'<g class="pendant" style="animation-delay:-'+k+'s">'+box(0,0,1,92+k%3*33,gold)+star(0,91+k%3*33,12)+'</g>'))+
-   jar(437,303,'#42778b')+letter(515,293,-10)+repeat(33,k=>star((k*79)%600+20,(k*41)%302+14,2+k%3));
+   roomHot(15,jar(437,303,'#42778b'))+letter(515,293,-10)+repeat(33,k=>star((k*79)%600+20,(k*41)%302+14,2+k%3));
  }else if(i===4){
   art+=box(44,63,324,198,walnut,5)+repeat(16,k=>group(53+k%4*78,72+Math.floor(k/4)*46,box(0,0,72,39,ink)+box(0,33,72,7,gold)+box(5,23,61,11,'#966047')+box(29,25,14,5,gold)+(k%3?box(10,7,50,17,'#efce93',2)+path('M10 7L35 21 60 7',ivory,'#a87b47'):'')))+
    repeat(3,k=>parcel(90+64*k,313,52+k*6,[pine,berry,'#bd804b'][k]))+letter(316,289,-9)+letter(383,287,6)+
@@ -1466,14 +1534,41 @@ function roomPicture(i){
    box(184,271,325,77,'#933744',10)+repeat(13,k=>box(192+k*25,271,7,77,'#d0885a77'))+repeat(4,k=>box(184,279+k*19,325,5,'#fdd89866'))+
    box(177,333,340,33,walnut,6)+box(180,332,335,5,gold)+box(528,303,87,59,walnut,5)+shelf(519,297,102)+mug(561,295);
  }
- art+=box(0,0,640,404,'url(#shade)')+repeat(3,k=>group(k*214,0,path('M0 0Q107 88 214 0','none','#1e443a',11)+repeat(13,n=>{
+ art+='<g pointer-events="none">'+box(0,0,640,404,'url(#shade)')+'</g>'+repeat(3,k=>group(k*214,0,path('M0 0Q107 88 214 0','none','#1e443a',11)+repeat(13,n=>{
   const t=n/12,x=t*214,y=176*t*(1-t)+6;
   return dot(x,y,4,n%2?berry:gold)+(n%2?'':star(x,y,7));
  })))+'</svg>';
  return art;
 }
 let indoors=0;
+let indoorTimers=[],catTimer=0,catTaps=0,roomMessageTimer=0;
+function indoorLater(fn,ms){const id=setTimeout(()=>{indoorTimers=indoorTimers.filter(t=>t!==id);fn()},ms);indoorTimers.push(id);return id}
+function stopIndoorSky(){for(const id of indoorTimers)clearTimeout(id);indoorTimers=[];const view=$('roomArt');for(const el of view.querySelectorAll('.room-meteor')){el.classList.remove('active');el.setAttribute('tabindex','-1');el.setAttribute('aria-hidden','true')}for(const el of view.querySelectorAll('.room-night-aurora'))el.classList.remove('visible');for(const el of view.querySelectorAll('.room-night-sky'))el.setAttribute('aria-hidden','true')}
+function defaultRoomStory(){const s=street[indoors];$('roomStory').textContent=tr(s[3],s[4])}
+function roomMessage(th,en){clearTimeout(roomMessageTimer);$('roomStory').textContent=tr(th,en);roomMessageTimer=setTimeout(defaultRoomStory,8500)}
+function startIndoorSky(){
+ stopIndoorSky();const view=$('roomArt'),sky=view.querySelector('.room-night-sky'),meteor=view.querySelector('.room-meteor'),aurora=view.querySelector('.room-night-aurora');
+ if(!sky||!meteor||state.houseLights[indoors])return;
+ sky.setAttribute('aria-hidden','false');meteor.setAttribute('aria-label',tr('ดาวตก อธิษฐานได้เลย','Shooting star, make a wish'));
+ const valid=()=>sky.isConnected&&$('rooms').open&&!state.houseLights[indoors];
+ function hideMeteor(){meteor.classList.remove('active');meteor.setAttribute('tabindex','-1');meteor.setAttribute('aria-hidden','true')}
+ function showMeteor(){if(!valid())return;meteor.classList.add('active');meteor.setAttribute('tabindex','0');meteor.setAttribute('aria-hidden','false');indoorLater(hideMeteor,state.reducedMotion?6500:3600);indoorLater(showMeteor,10000+Math.random()*14000)}
+ meteor.onclick=()=>{if(!valid()||!meteor.classList.contains('active'))return;hideMeteor();roomMessage('อธิษฐานสิ ไม่จำเป็นต้องบอกใครก็ได้ ✨','Make a wish. You don’t have to tell anyone. ✨');prepareChimes();chime(3)};
+ meteor.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();meteor.onclick()}};
+ indoorLater(showMeteor,3500+Math.random()*6500);
+ if(Math.random()<.34)indoorLater(()=>{if(valid()&&aurora)aurora.classList.add('visible')},14000+Math.random()*12000);
+}
+function resetCat(){clearTimeout(catTimer);catTaps=0;const cat=$('muffin-cat');if(cat)cat.classList.remove('awake','stir')}
+function petIndoorCat(cat){
+ catTaps++;clearTimeout(catTimer);cat.classList.remove('stir');
+ if(catTaps>=5){
+  cat.classList.add('awake');$('echo-words').textContent=catTaps===5?tr('เหมียว… ใครปลุกมะฟิว?','Meow… who woke me?'):tr('ปล่อยให้น้องนอนบ้างนะ','Let maFew get some sleep!');
+  if(catTaps===5){prepareChimes();pianoNotes([[0,81,.12],[.12,76,.22]],.018)}
+ }else if(catTaps>=3){void cat.getBoundingClientRect();cat.classList.add('stir')}
+ catTimer=setTimeout(()=>{resetCat();const b=$('echo-bubble');if(b)b.dataset.visible='false'},10000)
+}
 function switchRoom(i){
+ stopIndoorSky();resetCat();clearTimeout(roomMessageTimer);
  indoors=i;
  const [tag,th,en,story,detail]=street[i];
  $('roomTag').textContent=tag+'  ·  0'+(i+1)+' / 06';
@@ -1482,6 +1577,8 @@ function switchRoom(i){
  const view=$('roomArt');
  if(i===3){
    view.replaceChildren($('hearth').content.cloneNode(true));
+    const skyBase=view.querySelector('[fill="url(#cabin-sky)"]');
+    if(skyBase)skyBase.insertAdjacentHTML('afterend',indoorSky(31,30,276,221,3));
    const echo=$('echo-parrot'),cat=$('muffin-cat');
    view.firstElementChild.setAttribute('aria-label',tr('กระท่อมไม้ มีเปียโน เตาผิง นกแก้ว Echo และมะฟิว','A cabin with piano, fire, Echo and maFew'));
    echo.setAttribute('aria-label',tr('ทัก Echo','Greet Echo'));cat.setAttribute('aria-label',tr('ลูบมะฟิว','Pet maFew'));
@@ -1490,11 +1587,12 @@ function switchRoom(i){
        const bubble=$('echo-bubble');
        bubble.dataset.visible='true';
        $('echo-words').textContent=el===echo?tr('สุขสันต์วันคริสต์มาสนะ ♡','Merry Christmas, little traveller.'):tr('ชู่ว… มะฟิวกำลังฝันดี','Shh… maFew is fast asleep.');
-       chime(el===echo?1:0);
+       if(el===cat)petIndoorCat(cat);
+        chime(el===echo?1:0);
      });
      el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.dispatchEvent(new Event('click'))}});
    }
- }else view.innerHTML=roomPicture(i);
+ }else {view.innerHTML=roomPicture(i);if(i===2)bindIndoorWishes(view)}
  for(const [k,b] of [...$('streets').children].entries())b.setAttribute('aria-pressed',String(i===k));
  roomLight();
 }
@@ -1502,6 +1600,7 @@ function roomLight(){
  const lit=state.houseLights[indoors];
  $('lights').textContent=lit?tr('ปิดไฟ','Lights off'):tr('เปิดไฟ','Lights on');
  $('roomArt').classList.toggle('dim',!lit);
+ if(lit){stopIndoorSky();clearTimeout(roomMessageTimer);defaultRoomStory()}else startIndoorSky();
 }
 function enterRoom(i){switchRoom(i);$('rooms').showModal();$('rooms').scrollTop=0}
 street.forEach(([tag],i)=>{
@@ -1509,7 +1608,7 @@ street.forEach(([tag],i)=>{
 });
 $('lights').onclick=()=>{state.houseLights[indoors]=!state.houseLights[indoors];roomLight()};
 $('exitRoom').onclick=()=>$('rooms').close();
-$('rooms').onclose=()=>$('roomArt').replaceChildren();
+$('rooms').onclose=()=>{stopIndoorSky();resetCat();clearTimeout(roomMessageTimer);$('roomArt').replaceChildren()};
 for(const dialog of [$('rooms'),$('mirror')])dialog.addEventListener('click',e=>{
  const box=dialog.getBoundingClientRect();
  if(e.target===dialog&&(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom))dialog.close();
