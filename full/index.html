@@ -1999,40 +1999,70 @@ function onGlass(x,y){
  const {cx,cy,r,floor}=glass;
  return Math.hypot(x-cx,y-cy)<r&&y<floor;
 }
-function frostPoint(x,y){return [(x-glass.cx)/glass.r,(y-glass.cy)/glass.r]}
+// Map the visible circular glass to a unit sphere in world coordinates.
+function frostPoint(x,y){
+ if(!onGlass(x,y))return null;
+ const u=(x-glass.cx)/glass.r,v=-(y-glass.cy)/glass.r,w=Math.sqrt(Math.max(0,1-u*u-v*v));
+ return glass.right.map((a,i)=>u*a+v*glass.up[i]+w*glass.out[i]);
+}
+function frostView(p,R){
+ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+ return [dot(p,R.right),-dot(p,R.up),dot(p,R.out)];
+}
 function beginStroke(x,y){
+ const point=frostPoint(x,y);if(!point)return;
  if(!frost)frost={paths:[]};
- const point=frostPoint(x,y);
  frost.paths.push([point]);
  if(frost.paths.length>80)frost.paths.shift();
- frost.down=true;frost.last=performance.now();
+ frost.down=true;frost.last=performance.now();frost.dirty=true;
  drag.moved=true;tap=null;
+}
+// Trace only the near hemisphere, clipping each crossing at the silhouette.
+function traceFrost(c,path,R){
+ let prev=null,pen=false;
+ for(const p of path){
+   if(!p){prev=null;pen=false;continue}
+   const q=frostView(p,R);
+   if(prev&&((prev[2]>=0)!==(q[2]>=0))){
+     const t=prev[2]/(prev[2]-q[2]),x=prev[0]+t*(q[0]-prev[0]),y=prev[1]+t*(q[1]-prev[1]),n=Math.hypot(x,y)||1;
+     if(prev[2]>=0){c.lineTo(x/n,y/n);pen=false}
+     else{c.moveTo(x/n,y/n);pen=true}
+   }
+   if(q[2]>=0){
+     if(!pen){c.moveTo(q[0]-.0005,q[1]);pen=true}
+     c.lineTo(q[0],q[1]);
+   }else pen=false;
+   prev=q;
+ }
 }
 function drawFrost(R,now){
  const r=R.focal*9.4/32;
- glass={cx:R.cx,cy:R.cy,r,floor:R.project([Math.sin(state.yaw)*8.1,0,Math.cos(state.yaw)*8.1])[1]};
+ glass={cx:R.cx,cy:R.cy,r,floor:R.project([Math.sin(state.yaw)*8.1,0,Math.cos(state.yaw)*8.1])[1],right:R.right.slice(),up:R.up.slice(),out:R.out.slice()};
  if(!frost)return;
  const age=frost.down?0:(now-frost.last)/1000;
  if(age>=7){frost=null;return}
  const size=Math.max(220,Math.min(1100,Math.ceil(r*dpr*2)));
  if(!frost.sheet||frost.sheet.width!==size){
-   frost.sheet=document.createElement('canvas');frost.sheet.width=frost.sheet.height=size;frost.dirty=true;
- }
- const c=frost.sheet.getContext('2d'),scale=size/2;
- if(frost.dirty||frost.drawn!==frost.last||frost.down){
-   c.setTransform(scale,0,0,scale,scale,scale);c.clearRect(-1,-1,2,2);
-   const mist=c.createRadialGradient(-.21,-.22,.035,0,0,1);
+   frost.sheet=document.createElement('canvas');frost.sheet.width=frost.sheet.height=size;
+   // Reuse the condensation texture rather than rebuilding its droplets on rotation.
+   frost.mist=document.createElement('canvas');frost.mist.width=frost.mist.height=size;
+   const m=frost.mist.getContext('2d'),scale=size/2;
+   m.setTransform(scale,0,0,scale,scale,scale);
+   const mist=m.createRadialGradient(-.21,-.22,.035,0,0,1);
    mist.addColorStop(0,'#e2fbffd1');mist.addColorStop(.76,'#c4e5f6b8');mist.addColorStop(1,'#a8dbe954');
-   c.fillStyle=mist;c.beginPath();c.arc(0,0,1,0,TAU);c.fill();
-   c.fillStyle='#ffffff69';
-   for(let j=0;j<470;j++){const a=j*2.4,rr=Math.sqrt(j/470);c.fillRect(rr*Math.sin(a),rr*Math.cos(a),.005,.008)}
+   m.fillStyle=mist;m.beginPath();m.arc(0,0,1,0,TAU);m.fill();
+   m.fillStyle='#ffffff69';
+   for(let j=0;j<470;j++){const a=j*2.4,rr=Math.sqrt(j/470);m.fillRect(rr*Math.sin(a),rr*Math.cos(a),.005,.008)}
+   frost.dirty=true;
+ }
+ const c=frost.sheet.getContext('2d'),scale=size/2,pose=R.out.join(',')+':'+R.right.join(',')+':'+r;
+ if(frost.dirty||frost.pose!==pose){
+   c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,size,size);
+   c.globalCompositeOperation='source-over';c.drawImage(frost.mist,0,0);
+   c.setTransform(scale,0,0,scale,scale,scale);
    c.globalCompositeOperation='destination-out';c.lineWidth=clamp(12/r,.037,.075);c.lineCap=c.lineJoin='round';c.strokeStyle='#000';
-   for(const path of frost.paths){
-     c.beginPath();c.moveTo(path[0][0]-.0005,path[0][1]);
-     for(const p of path)c.lineTo(...p);
-     c.stroke();
-   }
-   c.globalCompositeOperation='source-over';frost.drawn=frost.last;frost.dirty=false;
+   for(const path of frost.paths){c.beginPath();traceFrost(c,path,R);c.stroke()}
+   c.globalCompositeOperation='source-over';frost.pose=pose;frost.dirty=false;
  }
  ctx.save();ctx.globalAlpha=1-smooth((age-2.8)/4.2);
  ctx.beginPath();ctx.rect(R.cx-r,R.cy-r,2*r,Math.max(0,glass.floor-R.cy+r));ctx.clip();
@@ -2062,8 +2092,7 @@ canvas.addEventListener('pointerdown',e=>{
  if(pointers.size===1){
    drag={x,y,yaw:state.yaw,pitch:state.pitch,moved:false};
    if(onGlass(x,y)){
-     if(frost&&performance.now()-frost.last<2850)beginStroke(x,y);
-     else hold=setTimeout(()=>{
+     hold=setTimeout(()=>{
        if(drag&&!drag.moved&&pointers.size===1&&glass){
          beginStroke(x,y);toast(tr('ลากนิ้วเขียนบนฝ้าได้เลย','Draw on the frosted glass.'));
        }
@@ -2089,7 +2118,8 @@ canvas.addEventListener('pointermove',e=>{
  }else if(drag&&pointers.size===1){
    if(frost?.down){
      const p=frost.paths[frost.paths.length-1];
-     if(p.length<4096)p.push(frostPoint(x,y));
+     const point=frostPoint(x,y);
+     if(p.length<4096&&(point||p[p.length-1]!==null)){p.push(point);frost.dirty=true}
      frost.last=performance.now();return;
    }
    const dx=x-drag.x,dy=y-drag.y;
