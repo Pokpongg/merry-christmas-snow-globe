@@ -81,6 +81,10 @@ body.reduce-motion .letter-card.is-final .wish-return:not([hidden]){animation:no
 .room-night-aurora.visible{opacity:.7}
 .room-meteor{opacity:0;visibility:hidden;pointer-events:none}
 .room-meteor.active{visibility:visible;opacity:1;pointer-events:auto;cursor:pointer}
+.room-meteor:not(.active) > path{pointer-events:none}
+.room-hot.eaten{opacity:.15;pointer-events:none}
+.room-hot.train-stopped .tinyTrain{animation-play-state:paused}
+.room-hot.lit-cookie{opacity:.48}
 .room-meteor.active .meteor-trail{animation:roomMeteor 3.6s ease-in-out both}
 @keyframes roomMeteor{0%{opacity:0;transform:translate(-18px,-7px)}22%{opacity:1}78%{opacity:1}100%{opacity:0;transform:translate(20px,7px)}}
 .room-meteor:focus-visible,.room-hot:focus-visible{outline:2px solid #ffe1a0;outline-offset:2px}
@@ -1471,6 +1475,56 @@ function bindIndoorWishes(view){
   el.onclick=activate;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}};
  }
 }
+const indoorObjects={
+ 'cookie':['คุกกี้','Cookie',[['กรุบกรอบ! คุกกี้ช็อกโกแลตชิป 🍪','Crunch! A chocolate chip cookie. 🍪'],['ขอให้วันนี้มีรสหวานอีกนิด','May today have a little more sweetness.']]],
+ 'bread':['ขนมปัง','Bread',[['ขนมปังอุ่น ๆ เพิ่งออกจากเตา','Fresh bread, still warm from the oven.'],['กลิ่นหอมของบ้านในฤดูหนาว','The smell of home on a winter night.']]],
+ 'cocoa':['โกโก้','Cocoa',[['จิบโกโก้อุ่น ๆ สักหน่อย ☕','A little sip of warm cocoa. ☕'],['ค่อย ๆ ดื่ม ไม่ต้องรีบไปไหน','Sip slowly. There is nowhere you need to rush.'],['ก้นแก้วมีข้อความ: ขอให้ชีวิตใจดีกับคุณ','At the bottom: may life be kind to you.']]],
+ 'candy':['ขวดลูกอม','Candy jar',[['ลูกอมรสมินต์!','A peppermint candy!'],['ลูกอมรสส้ม!','An orange candy!'],['ลูกอมรสสตรอว์เบอร์รี!','A strawberry candy!']]],
+ 'oven':['เตาอบ','Oven',[['ขนมปังขิงกำลังอบ หอมไปทั้งร้าน','Gingerbread is baking. The whole shop smells wonderful.'],['คุกกี้ดาวพร้อมเสิร์ฟแล้ว','Star cookies are ready to serve.']]],
+ 'toy':['กล่องของเล่น','Toy parcel',[['ตุ๊กตาหมีใส่ผ้าพันคอ 🧸','A teddy bear in a scarf. 🧸'],['รถไฟไม้ขบวนจิ๋ว 🚂','A tiny wooden train. 🚂'],['ลูกข่างสีแดง','A red spinning top.'],['กวางเรนเดียร์ไม้','A wooden reindeer.'],['กล่องดนตรีรูปดาว','A star-shaped music box.'],['ตุ๊กตาหิมะจิ๋ว','A miniature snowman.'],['ลูกแก้วหิมะ','A snow globe.'],['กระดิ่งสีทอง','A golden bell.']]],
+ 'train':['รถไฟของเล่น','Toy train',[['รถไฟจอดพักที่สถานีแล้ว','The train is resting at the station.'],['ฉึกฉัก! รถไฟออกเดินทางอีกครั้ง','Choo-choo! The train is on its way.']]],
+ 'tree':['ต้นคริสต์มาส','Christmas tree',[['ไฟดวงเล็ก ๆ สว่างขึ้นเพื่อคุณ','A little light shines just for you.'],['ดาวบนยอดต้นไม้กำลังส่งประกาย','The star on top is sparkling.']]],
+ 'letter':['จดหมายสมมติ','Fictional letter',[
+ ['ถึงซานต้า ปีนี้ขอให้แม่ได้หยุดพักบ้าง — เด็กน้อยจากฟินแลนด์','Dear Santa, please let Mum have a little rest this year. — A child in Finland'],
+ ['ขอให้เพื่อนที่ย้ายบ้านไปมีความสุข — จากญี่ปุ่น','I hope my friend who moved away is happy. — From Japan'],
+ ['ขอบคุณที่ยังมีโอกาสเริ่มต้นใหม่ — จากไทย','Thank you for another chance to begin. — From Thailand'],
+ ['ปีนี้ฉันขอให้คุณยายสุขภาพดี — จากแคนาดา','This year I wish Grandma good health. — From Canada'],
+ ['ขอให้พรุ่งนี้หิมะตก จะได้ทำตุ๊กตาหิมะ — จากนอร์เวย์','Let it snow tomorrow so we can build a snowman. — From Norway'],
+ ['ขอให้คนที่คิดถึงรู้ว่าพวกเขายังสำคัญ — จากอิตาลี','May the people I miss know they still matter. — From Italy'],
+ ['ขอให้ทุกบ้านมีอาหารอุ่น ๆ บนโต๊ะ — จากเม็กซิโก','May every home have a warm meal. — From Mexico'],
+ ['ปีนี้อยากหัวเราะให้มากกว่าเดิม — จากเกาหลีใต้','This year I want to laugh a little more. — From South Korea'],
+ ['ขอให้เราได้พบกันอีกสักครั้ง — จากนิวซีแลนด์','May we meet again one day. — From New Zealand'],
+ ['ขอให้หมาที่บ้านมีความสุข — จากเยอรมนี','I hope my dog is happy. — From Germany'],
+ ['ขอให้ฝันของฉันค่อย ๆ เป็นจริง — จากบราซิล','May my dream slowly come true. — From Brazil'],
+ ['อยากให้คืนที่เหนื่อยมีดาวสักดวง — จากไอซ์แลนด์','May there be a star on every tiring night. — From Iceland'],
+ ['ขอให้พ่อกลับบ้านอย่างปลอดภัย — จากฝรั่งเศส','May Dad return home safely. — From France'],
+ ['ขอให้เราใจดีต่อกันมากขึ้น — จากอินเดีย','May we be kinder to one another. — From India'],
+ ['ปีหน้าอยากเรียนรู้สิ่งใหม่ — จากสเปน','Next year I want to learn something new. — From Spain'],
+ ['ซานต้า อย่าลืมพักและดื่มโกโก้ด้วยนะ — จากขั้วโลกเหนือ','Santa, remember to rest and drink some cocoa. — From the North Pole']]],
+ 'parcel':['พัสดุ','Parcel',[['ข้างในเป็นผ้าพันคอถักด้วยมือ','A handmade knitted scarf.'],['ข้างในเป็นโปสการ์ดรูปภูเขาหิมะ','A postcard of snowy mountains.'],['ข้างในเป็นกล่องคุกกี้สำหรับเพื่อน','A box of cookies for a friend.']]],
+ 'mailbox':['ตู้ไปรษณีย์','Mailbox',[['จดหมายทั้งหมดพร้อมเดินทางกับซานต้า','All the letters are ready to travel with Santa.'],['ขอให้ความปรารถนาดีเดินทางถึงปลายทาง','May every kind wish reach its destination.']]],
+ 'pillow':['หมอน','Pillow',[['คืนนี้ไม่ต้องเก่งก็ได้ แค่พักให้พอ','You don’t have to be strong tonight. Just rest.'],['พรุ่งนี้ค่อยเริ่มใหม่ได้เสมอ','Tomorrow is another chance to begin.']]],
+ 'blanket':['ผ้าห่ม','Blanket',[['ห่มผ้าให้อุ่น ๆ ข้างนอกหิมะยังตก','Wrap up warm. It is still snowing outside.'],['คืนนี้คุณไม่ต้องรีบไปไหน','Tonight, there is nowhere you need to hurry.']]],
+ 'keepsake':['ของขวัญข้างเตียง','Bedside gift',[['กระดิ่งนำโชคเล็ก ๆ 🔔','A little lucky bell. 🔔'],['ดาวไม้สำหรับเก็บความหวัง ⭐','A wooden star to hold a little hope. ⭐']]],
+ 'pendant':['ดาวห้อยเพดาน','Hanging star',[['แสงจากคำอธิษฐานกำลังส่องประกาย','A little wish is shining.']]],
+ 'wishletter':['จดหมายคำอธิษฐาน','Wish letter',[['ขอให้คนที่เปิดจดหมายฉบับนี้มีวันที่ใจสบาย','May whoever opens this letter have a peaceful day.']]]
+};
+function objectHot(type,index,body){return '<g class="room-hot" data-indoor-object="'+type+'" data-object-index="'+index+'" role="button" tabindex="0" focusable="true">'+body+'</g>'}
+function bindIndoorObjects(view){
+ for(const el of view.querySelectorAll('[data-indoor-object]')){
+   const type=el.dataset.indoorObject,n=Number(el.dataset.objectIndex),d=indoorObjects[type];if(!d)continue;
+   let taps=0;el.setAttribute('aria-label',tr(d[0],d[1])+' '+(n+1));
+   function activate(){
+     if(el.classList.contains('eaten'))return;
+     let k=['toy','letter','pillow','parcel','keepsake'].includes(type)?n%d[2].length:(type==='cocoa'?Math.min(taps,2):(taps+n)%d[2].length);
+     if(type==='train')k=el.classList.toggle('train-stopped')?0:1;
+     if(type==='cookie'){if(taps===0)el.classList.add('lit-cookie');else{el.classList.add('eaten');el.setAttribute('tabindex','-1');el.setAttribute('aria-hidden','true')}}
+     if(type==='blanket'){const b=el.querySelector('rect');if(b)b.setAttribute('fill',['#933744','#35645b','#51638a'][(taps+1)%3])}
+     taps++;const m=d[2][k];roomMessage(m[0],m[1]);el.classList.remove('lit');void el.getBoundingClientRect();el.classList.add('lit');prepareChimes();chime((n+taps)%5);
+   }
+   el.onclick=activate;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}};
+ }
+}
 function roomPicture(i){
  const repeat=(n,draw)=>Array.from({length:n},(_,k)=>draw(k)).join('');
  const box=(x,y,w,h,fill,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}"/>`;
@@ -1508,31 +1562,31 @@ function roomPicture(i){
  if(i!==5)art+=box(0,311,640,93,'#5f382b')+path('M0 325L28 277H615L640 325Z','#b6794c')+shelf(0,324,640)+repeat(4,k=>box(0,345+k*17,640,2,'#402429'));
  if(i===0){
   art+=repeat(6,k=>repeat(6,j=>box(43+j*52+(k%2?0:6),80+k*33,50,31,(k+j)%2?'#a45837':'#934630',4)))+
-   path('M90 268V194A116 94 0 0 1 322 194V268Z',ink,'#e1a259',9)+
+   objectHot('oven',0,path('M90 268V194A116 94 0 0 1 322 194V268Z',ink,'#e1a259',9))+
    dot(208,214,121,'url(#aura)')+
    '<g class="hearth-flame hearth-middle">'+repeat(8,k=>group(121+23*k,240,path(`M-17 0Q-19 -29 -5 ${-36-k%3*15}Q-5 -28 9 -37Q23 -7 14 0Z`,k%2?gold:'#f3853e')))+'</g>'+
    box(110,239,191,14,walnut,5)+shelf(63,267,290)+
-   repeat(3,k=>group(120+58*k,306,box(-21,-100,43,107,'#db8f44',22)+repeat(3,n=>path(`M-12 ${-68+n*23}l24 -11`,'none','#f6c478',6)),k*13-21))+
+   repeat(3,k=>objectHot('bread',k,group(120+58*k,306,box(-21,-100,43,107,'#db8f44',22)+repeat(3,n=>path(`M-12 ${-68+n*23}l24 -11`,'none','#f6c478',6)),k*13-21)))+
    path('M65 268H255L239 315H80Z','#925534',gold,3)+repeat(9,k=>box(88+k*17,271,3,39,gold))+
-   box(273,292,159,26,'#ead8bc',12)+repeat(6,k=>group(304+k%3*49,299-Math.floor(k/3)*22,dot(0,0,21,'#cc864b')+repeat(5,n=>dot(Math.cos(n*1.32)*12,Math.sin(n*1.32)*12,2.4,walnut))+dot(0,0,3,walnut)))+
-   mug(491,311)+jar(563,307,'#935443');
+   box(273,292,159,26,'#ead8bc',12)+repeat(6,k=>objectHot('cookie',k,group(304+k%3*49,299-Math.floor(k/3)*22,dot(0,0,21,'#cc864b')+repeat(5,n=>dot(Math.cos(n*1.32)*12,Math.sin(n*1.32)*12,2.4,walnut))+dot(0,0,3,walnut))))+
+   objectHot('cocoa',0,mug(491,311))+objectHot('candy',0,jar(563,307,'#935443'));
  }else if(i===1){
-  for(let k=0;k<2;k++)art+=shelf(49,155+k*95,306)+repeat(4,j=>parcel(95+j*69,155+k*95,36+(j*9+k*11)%26,[berry,pine,'#7a97a2'][(k+j)%3]));
-  art+=tree(554,297,1.33)+box(25,309,586,6,ink)+repeat(28,k=>box(32+k*21,313,8,7,walnut))+
-   '<g class="tinyTrain">'+repeat(3,k=>group(88+k*85,295,box(-40,-32,80,36,[berry,pine,'#b67238'][k],6)+box(-44,-37,88,8,night,3)+repeat(3,j=>box(-30+j*21,-25,15,16,ivory,2))+repeat(2,j=>dot(-24+j*48,4,11,ink)+dot(-24+j*48,4,5,gold))))+box(223,211,47,50,pine,2)+box(217,207,59,8,night)+box(231,220,30,27,ivory)+box(280,234,12,26,ink)+box(276,230,20,9,ink)+dot(301,278,6,ivory)+'</g>';
+  for(let k=0;k<2;k++)art+=shelf(49,155+k*95,306)+repeat(4,j=>objectHot('toy',k*4+j,parcel(95+j*69,155+k*95,36+(j*9+k*11)%26,[berry,pine,'#7a97a2'][(k+j)%3])));
+  art+=objectHot('tree',0,tree(554,297,1.33))+box(25,309,586,6,ink)+repeat(28,k=>box(32+k*21,313,8,7,walnut))+
+   objectHot('train',0,'<g class="tinyTrain">'+repeat(3,k=>group(88+k*85,295,box(-40,-32,80,36,[berry,pine,'#b67238'][k],6)+box(-44,-37,88,8,night,3)+repeat(3,j=>box(-30+j*21,-25,15,16,ivory,2))+repeat(2,j=>dot(-24+j*48,4,11,ink)+dot(-24+j*48,4,5,gold))))+box(223,211,47,50,pine,2)+box(217,207,59,8,night)+box(231,220,30,27,ivory)+box(280,234,12,26,ink)+box(276,230,20,9,ink)+dot(301,278,6,ivory)+'</g>');
  }else if(i===2){
   for(let k=0;k<3;k++)art+=shelf(46,134+k*74,319)+repeat(5,j=>roomHot(k*5+j,jar(81+j*61,134+k*74,['#299898','#835774','#b37d51','#465a91'][(k+j)%4])));
-  art+=repeat(7,k=>group(389+k*34,0,'<g class="pendant" style="animation-delay:-'+k+'s">'+box(0,0,1,92+k%3*33,gold)+star(0,91+k%3*33,12)+'</g>'))+
-   roomHot(15,jar(437,303,'#42778b'))+letter(515,293,-10)+repeat(33,k=>star((k*79)%600+20,(k*41)%302+14,2+k%3));
+  art+=repeat(7,k=>objectHot('pendant',k,group(389+k*34,0,'<g class="pendant" style="animation-delay:-'+k+'s">'+box(0,0,1,92+k%3*33,gold)+star(0,91+k%3*33,12)+'</g>')))+
+   roomHot(15,jar(437,303,'#42778b'))+objectHot('wishletter',0,letter(515,293,-10))+'<g pointer-events="none">'+repeat(33,k=>star((k*79)%600+20,(k*41)%302+14,2+k%3))+'</g>';
  }else if(i===4){
-  art+=box(44,63,324,198,walnut,5)+repeat(16,k=>group(53+k%4*78,72+Math.floor(k/4)*46,box(0,0,72,39,ink)+box(0,33,72,7,gold)+box(5,23,61,11,'#966047')+box(29,25,14,5,gold)+(k%3?box(10,7,50,17,'#efce93',2)+path('M10 7L35 21 60 7',ivory,'#a87b47'):'')))+
-   repeat(3,k=>parcel(90+64*k,313,52+k*6,[pine,berry,'#bd804b'][k]))+letter(316,289,-9)+letter(383,287,6)+
-   box(463,202,105,106,berry,8)+dot(515.5,201,52.5,berry)+box(474,194,83,11,ink,4)+box(457,207,117,5,gold)+star(515,248,22)+box(455,300,120,13,'#652535',3);
+  art+=box(44,63,324,198,walnut,5)+repeat(16,k=>objectHot('letter',k,group(53+k%4*78,72+Math.floor(k/4)*46,box(0,0,72,39,ink)+box(0,33,72,7,gold)+box(5,23,61,11,'#966047')+box(29,25,14,5,gold)+(k%3?box(10,7,50,17,'#efce93',2)+path('M10 7L35 21 60 7',ivory,'#a87b47'):''))))+
+   repeat(3,k=>objectHot('parcel',k,parcel(90+64*k,313,52+k*6,[pine,berry,'#bd804b'][k])))+objectHot('letter',5,letter(316,289,-9))+objectHot('letter',8,letter(383,287,6))+
+   objectHot('mailbox',0,box(463,202,105,106,berry,8)+dot(515.5,201,52.5,berry)+box(474,194,83,11,ink,4)+box(457,207,117,5,gold)+star(515,248,22)+box(455,300,120,13,'#652535',3));
  }else{
-  art+=tree(94,330,1.66)+parcel(54,346,43,berry)+parcel(119,346,52,pine)+
-   box(182,249,330,107,walnut,13)+box(189,252,314,84,ivory,12)+box(198,233,135,48,'#fff3de',15)+box(342,233,147,48,'#f3e3c5',17)+
-   box(184,271,325,77,'#933744',10)+repeat(13,k=>box(192+k*25,271,7,77,'#d0885a77'))+repeat(4,k=>box(184,279+k*19,325,5,'#fdd89866'))+
-   box(177,333,340,33,walnut,6)+box(180,332,335,5,gold)+box(528,303,87,59,walnut,5)+shelf(519,297,102)+mug(561,295);
+  art+=objectHot('tree',0,tree(94,330,1.66))+objectHot('keepsake',0,parcel(54,346,43,berry))+objectHot('keepsake',1,parcel(119,346,52,pine))+
+   box(182,249,330,107,walnut,13)+box(189,252,314,84,ivory,12)+objectHot('pillow',0,box(198,233,135,48,'#fff3de',15))+objectHot('pillow',1,box(342,233,147,48,'#f3e3c5',17))+
+   objectHot('blanket',0,box(184,271,325,77,'#933744',10)+repeat(13,k=>box(192+k*25,271,7,77,'#d0885a77'))+repeat(4,k=>box(184,279+k*19,325,5,'#fdd89866')))+
+   box(177,333,340,33,walnut,6)+box(180,332,335,5,gold)+box(528,303,87,59,walnut,5)+shelf(519,297,102)+objectHot('cocoa',0,mug(561,295));
  }
  art+='<g pointer-events="none">'+box(0,0,640,404,'url(#shade)')+'</g>'+repeat(3,k=>group(k*214,0,path('M0 0Q107 88 214 0','none','#1e443a',11)+repeat(13,n=>{
   const t=n/12,x=t*214,y=176*t*(1-t)+6;
@@ -1592,7 +1646,7 @@ function switchRoom(i){
      });
      el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.dispatchEvent(new Event('click'))}});
    }
- }else {view.innerHTML=roomPicture(i);if(i===2)bindIndoorWishes(view)}
+ }else {view.innerHTML=roomPicture(i);bindIndoorObjects(view);if(i===2)bindIndoorWishes(view)}
  for(const [k,b] of [...$('streets').children].entries())b.setAttribute('aria-pressed',String(i===k));
  roomLight();
 }
